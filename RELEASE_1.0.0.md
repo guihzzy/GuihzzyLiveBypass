@@ -27,8 +27,8 @@ O `.exe` portátil **não** é publicado. Baixe apenas o setup.
 - Discord vanilla, sem substituir `app.asar` e sem Vencord/Equicord.
 - Login Proton com SRP-6a, 2FA e verificação humana.
 - Otimização de rotas Proton por latência, carga e saturação.
-- Troca automática de rota com saúde lida do log do WireSock:
-  handshake sem resposta, log parado ou processo morto disparam o failover.
+- Troca automática de rota com saúde lida do log do WireSock: handshake sem
+  resposta, log parado ou processo morto disparam o failover.
 - Até 3 rotas alternativas testadas; a nova só é aceita depois do handshake.
 - Discord permanece aberto durante a troca; rollback para a rota anterior se
   nenhuma candidata responder.

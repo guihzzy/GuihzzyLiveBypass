@@ -1,3 +1,16 @@
+# Este repositório publica apenas documentação e o setup de cada release.
+# O código-fonte do GuihzzyLiveBypass fica fora do Git de propósito.
+
+# Código do app (permanece só na máquina local)
+/src
+/src-tauri
+/index.html
+/package.json
+/package-lock.json
+/tsconfig.json
+/vite.config.ts
+/vitest.config.ts
+
 # Dependências
 node_modules
 
@@ -20,30 +33,19 @@ pnpm-debug.log*
 .env
 .env.*
 
-# Tauri / Rust
-/src-tauri/gen/schemas
-*.pdb
-*.d
-
 # Editor
 .vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
 *.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
 
-# Código do GoLiveBypass (Electron) que ficou nesta pasta.
-# O app GuihzzyLiveBypass é Tauri e não usa nada disso.
+# Restos do projeto Electron antigo, não usados pelo app Tauri
 /electron
 /build
 /assets
 /scripts
 /tests
-/vitest.config.ts
 /tsconfig.electron.json
 /dev-app-update.yml
 /UPDATER.md
