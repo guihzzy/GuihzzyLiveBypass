@@ -9,7 +9,7 @@
 
 <br>
 
-[![Versão](https://img.shields.io/badge/VERS%C3%83O-1.0.0-blue?style=for-the-badge&color=5865F2)](https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest)
+[![Versão](https://img.shields.io/badge/VERS%C3%83O-1.0.1-blue?style=for-the-badge&color=5865F2)](https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest)
 &nbsp;
 [![Download](https://img.shields.io/badge/DOWNLOAD-DISPON%C3%8DVEL-green?style=for-the-badge&color=57F287)](https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest)
 &nbsp;
@@ -66,7 +66,7 @@ O **GuihzzyLiveBypass** resolve bloqueio de **Go Live** e **câmera** no Discord
 
 1. **Download:** baixe o setup na [página de releases](https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest).
 2. **Instalação:** execute o instalador. Se o SmartScreen avisar, use **Mais informações → Executar assim mesmo**.
-3. **Conexão:** entre na ProtonVPN (ou carregue seu `.conf`) e clique em **Otimizar rotas**.
+3. **Conexão:** entre na ProtonVPN (ou carregue seu `.conf`). A rota é medida automaticamente ao abrir.
 4. **Pronto:** clique em **Iniciar Bypass**, entre na call e abra o Go Live.
 
 <br>

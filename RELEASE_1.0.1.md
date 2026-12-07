@@ -1,0 +1,8 @@
+### ✨ Novidades
+- **Rota Proton automática na abertura:** O app mede os servidores sozinho ao abrir, sem clique em **Otimizar rota**. Se já existe um resultado salvo, ele é reaproveitado para não repetir a medição à toa.
+- **Atualização automática:** Checagem ao abrir e a cada 5 minutos. Quando existe versão nova, aparece uma seta no canto superior direito que expande para **Atualizar** ao passar o mouse — baixa o novo setup, aplica e reinicia sozinho.
+
+### 🐛 Correções & Melhorias
+- **Versão dinâmica:** O título e o menu da bandeja mostram a versão lida do próprio app, sem texto fixo no código.
+- **Seleção de rota imediata:** Com a medição automática, a rota recomendada já aparece escolhida na abertura em vez de "Nenhuma rota...".
+- **Fluxo de otimização:** O modal de progresso abre sozinho no primeiro carregamento e continua com cancelamento manual disponível.

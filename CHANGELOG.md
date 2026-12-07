@@ -3,6 +3,19 @@
 Todas as versões publicadas têm uma release no GitHub. A release recebe apenas
 o setup NSIS; o `.exe` portátil não é anexado.
 
+## [1.0.1] — 2026-12-07
+
+### Adicionado
+
+- Atualização automática: checagem ao abrir e a cada 5 minutos, com seta no
+  canto superior que expande para **Atualizar**, baixa, aplica e reinicia.
+
+### Corrigido
+
+- A rota Proton é medida automaticamente ao abrir o app; não é mais necessário
+  clicar em **Otimizar rota**. Resultado salvo continua sendo reaproveitado.
+- A versão no título e na bandeja vem do próprio app, sem texto fixo.
+
 ## [1.0.0] — 2026-12-07
 
 ### Adicionado
