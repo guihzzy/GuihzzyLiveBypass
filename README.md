@@ -53,6 +53,7 @@ O **GuihzzyLiveBypass** resolve bloqueio de **Go Live** e **câmera** no Discord
 - **WireSock assistido:** instalação pelo `winget` quando o cliente não está presente.
 
 ### 🖥️ Aplicativo
+- **Atualização automática:** checa ao abrir e a cada 5 minutos; a seta no canto superior expande para **Atualizar**, baixa, aplica e reinicia.
 - **Reinício do Discord ao ativar:** o client é fechado e reaberto já dentro do túnel.
 - **Restaurar internet:** encerra o túnel, limpa a trava de rede e o cache DNS.
 - **Bandeja, janela compacta e animações configuráveis.**

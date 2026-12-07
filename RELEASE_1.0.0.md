@@ -1,4 +1,5 @@
 ### ✨ Novidades
+- **Atualizações automáticas:** O app checa por versão nova ao abrir e depois a cada 5 minutos. Quando existe atualização, aparece uma seta no canto superior direito que expande para **Atualizar** ao passar o mouse — baixa o novo setup, aplica e reinicia sozinho.
 - **Túnel WireGuard por aplicativo:** O WireSock aplica o túnel via WFP **somente** em `Discord.exe`, `DiscordPTB.exe`, `DiscordCanary.exe`, `DiscordDevelopment.exe` e `Update.exe`. Navegador, jogos e o restante do Windows seguem na rede normal.
 - **Go Live e câmera liberados:** O client entra no túnel já reiniciado e a saída de região deixa de bloquear a transmissão.
 - **Discord vanilla:** Nada de substituir `app.asar`, instalar Vencord/Equicord ou modificar a instalação do Discord.
