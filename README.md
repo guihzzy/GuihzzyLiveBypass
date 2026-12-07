@@ -1,19 +1,20 @@
 <!--
   GuihzzyLiveBypass — README do repositório.
-  Ao publicar uma nova release, atualize: versão nos badges, link de download,
-  nome do asset e SHA-256. A release recebe SOMENTE o setup NSIS
-  (GuihzzyLiveBypass_<versao>_x64-setup.exe). O .exe portátil não é anexado.
+  Regras de publicação:
+  - a release recebe SOMENTE o setup NSIS;
+  - a tag usa apenas números (1.0.0), nunca "v1.0.0";
+  - a cada versão, atualize badge, link, nome do asset e SHA-256.
 -->
 
 <p align="center">
-  <img src="src/assets/logo.png" width="120" alt="GuihzzyLiveBypass" />
+  <img src="app-icon.png" width="120" alt="GuihzzyLiveBypass" />
 </p>
 
 <h1 align="center">GuihzzyLiveBypass</h1>
 
 <p align="center">
-  Bypass do Go Live no Discord para Windows, com túnel WireGuard isolado<br />
-  apenas para os processos do Discord.
+  Go Live e câmera no Discord para Windows, com túnel WireGuard isolado<br />
+  apenas nos processos do Discord.
 </p>
 
 <p align="center">
@@ -26,8 +27,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest">
-    <img src="https://img.shields.io/badge/Baixar%20o%20setup-1.0.0-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Baixar o setup" />
+  <a href="https://github.com/guihzzy/GuihzzyLiveBypass/releases/tag/1.0.0">
+    <img src="https://img.shields.io/badge/Baixar%20o%20setup-1.0.0-22C55E?style=for-the-badge&logo=github&logoColor=white" alt="Baixar o setup 1.0.0" />
   </a>
 </p>
 
@@ -69,11 +70,25 @@ Vencord/Equicord ou modificar a instalação do Discord.
 - **Sessão Proton protegida** — tokens salvos com DPAPI no Windows; a senha não
   é armazenada.
 
+## Novidades da 1.0.0
+
+- Túnel WireGuard por aplicativo com WireSock/WFP.
+- Login Proton com SRP-6a, 2FA e verificação humana.
+- Otimização de rotas Proton e troca automática em caso de queda.
+- Saúde do túnel lida do log do `wiresock-client`: handshake sem resposta, log
+  parado ou processo morto disparam o failover.
+- Até 3 rotas alternativas testadas; a nova só é aceita depois do handshake.
+- Rollback para a rota anterior quando nenhuma candidata responde.
+- Botão **Parar** com estado imediato e encerramento limitado, sem ficar preso
+  esperando UAC.
+- `.conf` próprio com split tunnel e keepalive garantido.
+- Indicador simples **“Bypass Conectado”** fora do card de status.
+
 ## Download
 
 A versão atual é a **1.0.0**.
 
-👉 **[Baixar o setup 1.0.0](https://github.com/guihzzy/GuihzzyLiveBypass/releases/latest)**
+**[Baixar o setup 1.0.0](https://github.com/guihzzy/GuihzzyLiveBypass/releases/download/1.0.0/GuihzzyLiveBypass_1.0.0_x64-setup.exe)**
 
 A release publica **somente o instalador NSIS**:
 
@@ -81,8 +96,8 @@ A release publica **somente o instalador NSIS**:
 GuihzzyLiveBypass_1.0.0_x64-setup.exe
 ```
 
-O `.exe` portátil **não** é distribuído na release. O instalador cria o app,
-o atalho e a entrada de desinstalação.
+O `.exe` portátil **não** é distribuído. O instalador cria o app, o atalho e a
+entrada de desinstalação.
 
 ### SHA-256 do setup 1.0.0
 
@@ -122,10 +137,11 @@ avisar. Use **Mais informações → Executar assim mesmo**.
 6. Clique em **Iniciar Bypass**. O Discord será reiniciado dentro do túnel.
 7. Entre na call e inicie o Go Live.
 
-Para parar, clique no orbe (**Parando...**) ou use **Desativar bypass** na
-bandeja. Para uma limpeza completa, use **Restaurar internet**.
+Quando o túnel está ativo, o app mostra **“Bypass Conectado”** fora do card de
+status. Para parar, clique no orbe (**Parando...**) ou use **Desativar bypass**
+na bandeja. Para uma limpeza completa, use **Restaurar internet**.
 
-### Troca automática de rota
+## Troca automática de rota
 
 A opção **Troca automática de rota** vem ligada por padrão. O monitor:
 
@@ -136,7 +152,8 @@ A opção **Troca automática de rota** vem ligada por padrão. O monitor:
 - testa até 3 rotas alternativas e só aceita a nova depois de confirmar o
   handshake;
 - mantém o Discord aberto durante toda a troca;
-- volta para a rota anterior se nenhuma candidata responder.
+- volta para a rota anterior se nenhuma candidata responder;
+- pausa por 2 minutos antes de uma nova rodada quando todas falham.
 
 Sem o app elevado, o Windows pede **UAC** para aplicar cada nova rota. Com o
 app iniciado como administrador, a troca é silenciosa.
@@ -162,77 +179,41 @@ Os dados ficam em:
 %APPDATA%\GuihzzyLiveBypass
 ```
 
+As credenciais Proton são protegidas com DPAPI; a senha não é gravada. O app
+guarda apenas a sessão necessária para renovar o acesso.
+
 ## Como funciona
 
 | Camada | O que faz |
 |---|---|
-| **UI (React + Vite)** | Login Proton, seleção de rota, status, ajustes e logs. |
+| **Interface (React + Vite)** | Login Proton, seleção de rota, status, ajustes e logs. |
 | **Tauri/Rust** | Comandos, estado do túnel, otimização, failover e integração com o Windows. |
-| **Proton API** | Lista de servidores, certificado WireGuard e sessão. |
+| **API Proton** | Lista de servidores, certificado WireGuard e sessão. |
 | **WireSock** | Aplica o WireGuard via WFP somente aos processos permitidos. |
 | **WireGuard** | Transporta o tráfego do Discord até a saída Proton. |
 
 O app gera um perfil WireGuard por sessão com `AllowedApps` do Discord. O
 WireSock filtra os processos; o restante do sistema não passa pelo túnel.
 
-### Estrutura do projeto
-
-```text
-.
-├─ src/                     # Interface React
-│  ├─ components/
-│  └─ App.tsx
-├─ src-tauri/               # Backend Rust/Tauri
-│  ├─ src/
-│  │  ├─ auto_route.rs      # Monitor e troca automática de rota
-│  │  ├─ commands.rs        # Comandos Tauri e estado
-│  │  ├─ proton/            # Auth, servidores e WireGuard
-│  │  └─ wiresock/          # WireSock, config, log e saúde
-│  ├─ Cargo.toml
-│  └─ tauri.conf.json
-├─ package.json
-└─ vite.config.ts
-```
-
-## Compilar do zero
-
-Pré-requisitos:
-
-- **Node.js 20+**
-- **Rust stable** (toolchain MSVC)
-- **Visual Studio Build Tools** com C++ e Windows SDK
-- **WebView2 Runtime** (já vem no Windows 10/11 atualizado)
-
-```powershell
-npm install
-npm run tauri build
-```
-
-Saídas:
-
-```text
-src-tauri\target\release\guihzzylivebypass.exe
-src-tauri\target\release\bundle\nsis\GuihzzyLiveBypass_1.0.0_x64-setup.exe
-```
-
-Para desenvolvimento:
-
-```powershell
-npm run tauri dev
-```
-
 ## Releases
 
-Cada versão publicada usa uma tag `v<versão>` e recebe **apenas** o setup NSIS:
+Cada versão publicada usa uma **tag apenas com números**, por exemplo `1.0.0`
+— nunca `v1.0.0`. A release recebe **um único asset**:
 
 ```text
-v1.0.0
-└─ GuihzzyLiveBypass_1.0.0_x64-setup.exe
+1.0.0
+└── GuihzzyLiveBypass_1.0.0_x64-setup.exe
 ```
 
-O `.exe` portátil e arquivos intermediários não são anexados. Ao publicar uma
-nova versão, o README deve ser atualizado com a nova versão, o nome do asset e
-o SHA-256 correspondente.
+O `.exe` portátil, arquivos intermediários e o código-fonte **não** são
+anexados à release.
+
+A cada nova versão, o README é atualizado com:
+
+- a versão nos badges e no texto;
+- o link direto do novo setup;
+- o nome exato do asset;
+- o SHA-256 publicado.
 
 ## Limitações
 
@@ -244,6 +225,25 @@ o SHA-256 correspondente.
   têm outra rota para onde trocar.
 - O servidor Proton gratuito pode ficar sobrecarregado; a troca automática
   reduz o impacto, mas não elimina a limitação do plano.
+
+## Problemas comuns
+
+**O SmartScreen bloqueou o instalador.**
+Clique em **Mais informações → Executar assim mesmo**. Confira antes o SHA-256
+com o valor publicado acima.
+
+**O WireSock não foi encontrado.**
+Aceite a instalação automática via `winget`. Se ela falhar, instale o WireSock
+manualmente e use **Reverificar** no diagnóstico; também é possível informar o
+caminho do `wiresock-client.exe` nos ajustes.
+
+**O Go Live continua indisponível.**
+Confirme que o túnel está ativo, que o Discord foi reaberto pelo app e que a
+região de saída é diferente da sua. Rode **Otimizar rotas** e tente outra rota.
+
+**O app pediu UAC durante a troca de rota.**
+É esperado quando o app não está elevado. Confirme o prompt para aplicar a nova
+rota; o Discord continua aberto.
 
 ## Aviso
 
