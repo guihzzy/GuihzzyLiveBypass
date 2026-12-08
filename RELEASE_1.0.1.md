@@ -4,5 +4,6 @@
 
 ### 🐛 Correções & Melhorias
 - **Versão dinâmica:** O título e o menu da bandeja mostram a versão lida do próprio app, sem texto fixo no código.
+- **Barra de título limpa:** Versão e botões de janela perderam as caixas e bordas; fica só o ícone, com mudança de cor no hover.
 - **Seleção de rota imediata:** Com a medição automática, a rota recomendada já aparece escolhida na abertura em vez de "Nenhuma rota...".
 - **Fluxo de otimização:** O modal de progresso abre sozinho no primeiro carregamento e continua com cancelamento manual disponível.
