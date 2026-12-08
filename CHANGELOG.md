@@ -15,6 +15,9 @@ o setup NSIS; o `.exe` portátil não é anexado.
 - A rota Proton é medida automaticamente ao abrir o app; não é mais necessário
   clicar em **Otimizar rota**. Resultado salvo continua sendo reaproveitado.
 - A versão no título e na bandeja vem do próprio app, sem texto fixo.
+- Interface deixou de subir sem CSS: o Tailwind v4 ignora o que está no
+  `.gitignore`, e o `/src` tinha passado a ser ignorado. O `index.css` agora
+  declara a origem com `@source`.
 
 ## [1.0.0] — 2026-12-07
 
