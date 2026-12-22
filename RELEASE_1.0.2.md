@@ -3,3 +3,4 @@
 - **Fluxo de abertura e login corrigido:** Ao abrir o programa, ele baixa/instala o WireSock automaticamente se não estiver instalado, pede para logar na conta Proton (se ainda não estiver conectado) e, assim que o login termina, já busca a melhor rota automaticamente sem segurar o botão de login.
 - **Liberação imediata ao encontrar rota:** Assim que uma rota é encontrada, o modal fecha e o bypass já fica liberado para conectar. Durante a busca, o painel exibe o estado **VALIDANDO ROTA**.
 - **Timeout na consulta de servidores:** A busca da lista de servidores Proton passou a ter limite de 15 s para evitar ficar parada em `0 de 64`.
+- **Rota aplicada só no Discord:** O túnel vale apenas para o Discord; os outros aplicativos continuam na rede normal. O Network Lock do WireSock (que bloqueava a internet do resto do PC) foi removido, o DNS do túnel não é mais aplicado ao Windows e nomes genéricos como `Update.exe` não entram mais no filtro sem caminho completo.

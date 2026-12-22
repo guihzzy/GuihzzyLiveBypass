@@ -22,6 +22,11 @@ o setup NSIS; o `.exe` portátil não é anexado.
   melhor rota é escolhida.
 - **Timeout na listagem Proton:** A consulta de servidores (`/vpn/v1/logicals`)
   agora tem timeout explícito de 15 s para não segurar o modal em `0 de 64`.
+- **Rota só no Discord:** O `-network-lock` do WireSock fica sempre desligado
+  (ligado, ele bloqueava a internet dos outros aplicativos), o perfil nunca
+  leva `DNS` (aplicado no host inteiro) e nomes genéricos como `Update.exe` não
+  entram mais no `AllowedApps` sem caminho completo. Os outros aplicativos
+  seguem na rede normal.
 
 ## [1.0.1] — 2026-12-07
 
