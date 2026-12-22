@@ -1,0 +1,5 @@
+### 🐛 Correções & Melhorias
+- **Validação de rotas sem travamento infinito:** A medição de rotas agora tem timeout por servidor (TCP/ICMP), timeout total no Rust e watchdog de segurança na interface. Se algum `ping` travar ou demorar demais, o app conclui com as rotas já medidas e fallback por menor carga da Proton, em vez de ficar preso em **Validando as rotas com menor ping**.
+- **Fluxo de abertura e login corrigido:** Ao abrir o programa, ele baixa/instala o WireSock automaticamente se não estiver instalado, pede para logar na conta Proton (se ainda não estiver conectado) e, assim que o login termina, já busca a melhor rota automaticamente sem segurar o botão de login.
+- **Liberação imediata ao encontrar rota:** Assim que uma rota é encontrada, o modal fecha e o bypass já fica liberado para conectar. Durante a busca, o painel exibe o estado **VALIDANDO ROTA**.
+- **Timeout na consulta de servidores:** A busca da lista de servidores Proton passou a ter limite de 15 s para evitar ficar parada em `0 de 64`.

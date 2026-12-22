@@ -3,6 +3,26 @@
 Todas as versões publicadas têm uma release no GitHub. A release recebe apenas
 o setup NSIS; o `.exe` portátil não é anexado.
 
+## [1.0.2] — 2026-12-22
+
+### Corrigido
+
+- **Validação de rotas não trava mais:** Adicionado timeout por servidor (TCP/ICMP)
+  e timeout total na medição de rotas (`probe.rs`), além de watchdog na interface
+  e proteção contra corridas entre medições. Quando o prazo termina ou algum
+  `ping` trava, o app usa as rotas já medidas e o fallback por menor carga da
+  Proton em vez de ficar carregando infinitamente em "Validando as rotas com menor ping".
+- **Fluxo inicial mais direto:** Ao abrir o programa, ele instala o WireSock
+  automaticamente se estiver ausente; em seguida pede login (se desconectado) e,
+  assim que o login conclui (inclusive com 2FA), busca a melhor rota automaticamente
+  sem travar o botão de login.
+- **Liberação do bypass após achar rota:** O botão principal só libera a conexão
+  quando uma rota válida é encontrada (ou um `.conf` é selecionado), exibindo o
+  estado **VALIDANDO ROTA** durante a medição e liberando o bypass assim que a
+  melhor rota é escolhida.
+- **Timeout na listagem Proton:** A consulta de servidores (`/vpn/v1/logicals`)
+  agora tem timeout explícito de 15 s para não segurar o modal em `0 de 64`.
+
 ## [1.0.1] — 2026-12-07
 
 ### Adicionado
